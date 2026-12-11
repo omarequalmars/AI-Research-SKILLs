@@ -9,7 +9,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-ACTUAL_SKILLS=$(find . -name SKILL.md -not -path '*/node_modules/*' | wc -l | tr -d ' ')
+ACTUAL_SKILLS=$(find . -name SKILL.md -not -path '*/node_modules/*' -not -path './quant-competition/*' | wc -l | tr -d ' ')
 ACTUAL_CATS=$(find . -maxdepth 1 -type d -name '[0-9]*-*' | wc -l | tr -d ' ')
 
 echo "Actual repository contents: ${ACTUAL_SKILLS} skills across ${ACTUAL_CATS} categories"
